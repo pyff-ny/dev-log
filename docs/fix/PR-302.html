@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>fix(sticky_wall): 主题页的「进行中」只算本主题的便签 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "PR-302", "title": "fix(sticky_wall): 主题页的「进行中」只算本主题的便签", "updated": "2026-12-26T15:55:34-05:00", "change_type": "fix", "sort_key": "2026-12-26T15:55:34-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>fix(sticky_wall): 主题页的「进行中」只算本主题的便签</h1>
+<p class="updated"><span class="entry-case-id">PR-302</span> · 更新: 2026-12-26T15:55:34-05:00</p>
+<h2>为什么</h2>
+<p>便签墙 1.1.0 加了主题之后，每个主题页上的「进行中」仍然写着所有主题的合计。一张便签也没有的主题也显示「所有主题进行中 2 张」，看起来像数据不对。每一页应该只显示自己的数据。</p>
+<h2>改了什么</h2>
+<ul><li>主题页的「进行中 N 张」只算本主题，「全部」页是合计。</li><li>「超过 3 张，要不要让一张歇着？」的提醒也跟着改：主题页只看本主题，「全部」页看合计。</li></ul>
+<p>只改 <code>static/app.js</code> 里的一处计数和两句文字，另加一个测试。接口（包括 <code>now_count</code>）、数据库和退出码都不变。</p>
+<h2>验证</h2>
+<ul><li>全部 119 项测试通过；新测试在修改前失败、修改后通过。<code>check_stdlib_only.py</code> 通过。</li><li>用临时数据在浏览器里对比了四种页面：没有进行中的、2 张的、4 张的，以及「全部」，数字和提醒都正确。</li></ul>
+<h2>评审时请留意</h2>
+<ul><li>走 M2 小修正流程，没有 Case。它改了 CASE-2026-115 需求里「进行中始终合起来算」的规定，是使用后提出的修正。</li><li>版本号仍是 1.1.0，<code>releases/v1.1.0/</code> 快照没有动，随下一版一起发布。</li></ul>
+<h2>合并后</h2>
+<ul><li>[ ] <code>git -C ~/toolbox pull --ff-only --autostash</code></li><li>[ ] <code>mk serve restart sticky_wall</code></li></ul>
+<p><strong>回滚</strong>：revert 本 PR，再重启。</p>
+<p>🤖 Generated with <a href="https://claude.com/claude-code">Claude Code</a></p>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
