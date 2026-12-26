@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>mk-hub-start-app — 发布说明 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "CASE-2026-112", "title": "mk-hub-start-app — 发布说明", "updated": "2026-12-25T23:16:01-05:00", "change_type": "improve", "sort_key": "2026-12-25T23:16:01-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>mk-hub-start-app — 发布说明</h1>
+<p class="updated"><span class="entry-case-id">CASE-2026-112</span> · 更新: 2026-12-25T23:16:01-05:00</p>
+<p>Mac 重启后，所有 mk serve 服务都会停下来，而 mk_hub 不知道哪些本该一直运行，所以不会提醒。2.12.0 让它记住这份名单，并能一键启动。</p>
+<h3>常用组</h3>
+<ul><li>在服务卡上点 ☆，把希望一直运行的服务加入常用组；点 ★ 移出。名单初始为空。</li><li>常用服务没运行时，会出现在「需要关注」里，旁边有启动按钮。其他停止的服务仍不提醒。</li><li>标题栏新增「启动常用」：逐个启动没运行的常用服务，遇到失败会继续，结束后汇总。</li></ul>
+<h3>失败提示不再一闪而过</h3>
+<ul><li>以前启动失败的提示会被每 4 秒一次的状态刷新清掉。现在它会保留到手动关闭或下一次操作。</li><li>「全部启动」「全部停止」也改为结束后汇总失败的服务。</li></ul>
+<h3>日志更干净</h3>
+<p>徽标和内存两个轮询接口的访问记录降为 DEBUG。此前它们约占日志的 95%。接口出错仍会记录 ERROR。</p>
+<h3>接口</h3>
+<p>新增 <code>GET /api/essentials</code> 和 <code>PUT /api/essentials</code>。名单存在 <code>~/toolbox-data/mk_hub/config/essentials.json</code>，首次勾选时创建。文件损坏时 mk_hub 会提示并拒绝覆盖。现有接口不变。</p>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
