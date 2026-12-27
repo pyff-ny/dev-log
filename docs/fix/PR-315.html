@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>fix(imac_panel): 在别人的网络里不再误报红线 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "PR-315", "title": "fix(imac_panel): 在别人的网络里不再误报红线", "updated": "2026-12-27T11:20:26-05:00", "change_type": "fix", "sort_key": "2026-12-27T11:20:26-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>fix(imac_panel): 在别人的网络里不再误报红线</h1>
+<p class="updated"><span class="entry-case-id">PR-315</span> · 更新: 2026-12-27T11:20:26-05:00</p>
+<p>在别人的网络里，如果恰好有台设备和 iMac 地址相同并开着 SSH，<code>imac_panel</code> 会把它当成 iMac，误报红线。现在会显示「不在家」，不提醒也不通知。这是 CASE-2026-120 评审时留下的 R1。</p>
+<h2>原因</h2>
+<p><code>remote.py</code> 只在地址没有回应时，才核对是不是家里的网络。有设备回应但 SSH 连接失败时，跳过了这一步。</p>
+<h2>改动</h2>
+<ul><li>SSH 连接失败时也核对网络。能确定在别的网络，就报「不在家」。涉及三种情况：指纹不同、拒绝密钥登录、中途断开。</li><li>在家、认不出当前网络、从没连上过 iMac 时，照旧提醒。</li><li>指纹不符仍一律拒绝连接，SSH 选项没有改。接口、数据库和版本号不变。</li><li>README 的提醒表和已知限制各改一行。</li></ul>
+<h2>已知的取舍</h2>
+<p>换路由器后、重新连上 iMac 之前，指纹变了会显示「不在家」而不是红线。连接仍会被拒绝。</p>
+<h2>验证</h2>
+<ul><li>新增两个测试：一个重现误报，修复前失败、修复后通过；另一个锁住不该变的情况。全部 82 个测试通过。</li><li>独立只读评审通过：比较了 216 种组合，只有「确定在别的网络」这三种情况的结果变了。</li><li>没有在真实的外部网络里试过，以上都是用假数据模拟的。</li></ul>
+<h2>合并后</h2>
+<p>更新主目录，再重启 <code>imac_panel</code>。</p>
+<p>🤖 Generated with <a href="https://claude.com/claude-code">Claude Code</a></p>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
