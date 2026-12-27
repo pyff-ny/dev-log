@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>mk-serve-imac-check — 发布说明 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "CASE-2026-120", "title": "mk-serve-imac-check — 发布说明", "updated": "2026-12-27T11:02:39-05:00", "change_type": "feature", "sort_key": "2026-12-27T11:02:39-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>mk-serve-imac-check — 发布说明</h1>
+<p class="updated"><span class="entry-case-id">CASE-2026-120</span> · 更新: 2026-12-27T11:02:39-05:00</p>
+<p>iMac 存着书库和备份，还要至少服役两年，但系统已停更、硬盘在老化。以前要到 iMac 上才能看状态、跑备份。现在在 Air 上打开一个页面就行。</p>
+<h3>看状态</h3>
+<ul><li>顶部状态条直接说正常、需要注意、有红线，还是连不上。连不上时显示上次的状态，不会报「正常」。</li><li>「长期健康」页有坏道指标、通电时长、容量趋势，以及重启和崩溃的时间线。</li><li>每 5 分钟检查一次；不在家里的网络时暂停检查，也不通知。</li></ul>
+<h3>跑备份</h3>
+<ul><li>两个整盘备份可以从页面演练、正式运行和停止。24 小时内演练成功过，才能正式运行；确认窗口会写明要传多少文件。</li><li>备份在 iMac 后台运行，合上 Air 也不影响。</li><li>从终端启动的备份只显示进度，页面不能停它。</li><li>「系统盘 → 机械盘」要输入密码，页面只提供可复制的命令。</li><li>每张备份卡片都写明来源、目的和使用的命令（上线当天补充，<a href="https://github.com/pyff-ny/toolbox/pull/312">#312</a>）。</li></ul>
+<h3>提醒</h3>
+<ul><li>坏道、备份过期、备份失败、反复崩溃、磁盘快满等红线会弹系统通知，同一件事只通知一次。</li><li>重启、恢复抽查、Apple 诊断到期会提醒。</li><li>mk Hub 的徽标总览会显示 iMac 有几件事要处理。</li></ul>
+<h3>iMac 上的改动</h3>
+<ul><li>三个备份脚本：演练不再被记成一次成功的备份。正式备份的行为不变。</li><li>磁盘检查从每季度改为每周日 9:00，运行的程序由管理员锁定。</li></ul>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
