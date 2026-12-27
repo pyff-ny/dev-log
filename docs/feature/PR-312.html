@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>feat(imac_panel): 备份页注明来源、目的和命令 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "PR-312", "title": "feat(imac_panel): 备份页注明来源、目的和命令", "updated": "2026-12-27T10:58:52-05:00", "change_type": "feature", "sort_key": "2026-12-27T10:58:52-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>feat(imac_panel): 备份页注明来源、目的和命令</h1>
+<p class="updated"><span class="entry-case-id">PR-312</span> · 更新: 2026-12-27T10:58:52-05:00</p>
+<p><code>imac_panel</code> 的「备份」页以前只有链路名称，看不出从哪里备份到哪里、用的是哪个脚本。现在三张卡片都写明来源、目的和命令。CASE-2026-120 上线后的小改。</p>
+<h2>改动</h2>
+<ul><li><strong>整盘备份（两条）</strong>：写出脚本路径，注明在 iMac 上运行，演练加 <code>--dry-run</code>，正式备份加 <code>--real</code>。</li><li><strong>来源</strong>：注明脚本会排除部分文件夹，例如 <code>Documents</code>。</li><li><strong>系统盘备份</strong>：原来的命令和「复制命令」按钮不变，前面标上「命令」；「运行中」一行移到命令下面。</li><li><strong>README</strong>：「备份」一行补上这几项。</li></ul>
+<p>接口、按钮、确认窗口、启动和停止备份都没有改，版本仍是 1.0.0。</p>
+<h2>验证</h2>
+<ul><li>80 个测试通过。新增的一个核对页面上的路径、脚本名和参数与 <code>agent.py</code>、<code>probe.py</code> 一致，先失败后通过。</li><li>用假数据在浏览器里看过，1280 和 768 两种宽度都不横向滚动。</li><li>独立只读评审：第一轮指出命令没写明在哪台电脑上运行，修正后通过。</li></ul>
+<h2>合并后</h2>
+<p>更新主目录，再重启 <code>imac_panel</code>。</p>
+<p>🤖 Generated with <a href="https://claude.com/claude-code">Claude Code</a></p>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
