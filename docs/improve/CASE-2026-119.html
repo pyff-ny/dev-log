@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>mk reading clean 清理失效书目记录 — 发布说明 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "CASE-2026-119", "title": "mk reading clean 清理失效书目记录 — 发布说明", "updated": "2026-12-26T21:49:41-05:00", "change_type": "improve", "sort_key": "2026-12-26T21:49:41-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>mk reading clean 清理失效书目记录 — 发布说明</h1>
+<p class="updated"><span class="entry-case-id">CASE-2026-119</span> · 更新: 2026-12-26T21:49:41-05:00</p>
+<p>书移动位置后，旧记录可能留在书架里：同一本书出现两张卡片，主题检索也会指向打不开的旧路径。 <code>mk reading clean</code> 以前是空操作，现在能找出并清掉这些记录。</p>
+<ul><li>默认只预览，列出哪些可清理、哪些保留和原因。</li><li><code>--apply</code> 先备份再删除；<code>--rollback</code> 按备份恢复。</li><li>只删「文件确实没了，相同内容还有另一份」的记录。还有阅读进度或高亮的、没有副本的、副本正文不够完整的，都保留。</li><li>外置盘没挂载、读取出错或两次检查不一致时，一条都不删。</li><li>不碰书籍文件、阅读进度、高亮和便签墙。</li></ul>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
