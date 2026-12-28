@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Lifecycle Authority 签名密钥备份与换机策略 — 发布说明 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "CASE-2026-035", "title": "Lifecycle Authority 签名密钥备份与换机策略 — 发布说明", "updated": "2026-12-28T16:25:20-05:00", "change_type": "improve", "sort_key": "2026-12-28T16:25:20-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>Lifecycle Authority 签名密钥备份与换机策略 — 发布说明</h1>
+<p class="updated"><span class="entry-case-id">CASE-2026-035</span> · 更新: 2026-12-28T16:25:20-05:00</p>
+<ul><li>Case 的生命周期由 macOS Keychain 里的一把密钥签名。它丢了，所有 Case 都会报错，而且 App 内无法恢复。</li><li>结论是需要备份，但只要手动存一次这把密钥。</li><li>其余的链锚点可以从 timeline 重新算出，不用备份。</li></ul>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
