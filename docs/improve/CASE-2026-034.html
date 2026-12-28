@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Server API 与前端消费的集成契约测试 — 发布说明 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "CASE-2026-034", "title": "Server API 与前端消费的集成契约测试 — 发布说明", "updated": "2026-12-28T16:25:20-05:00", "change_type": "improve", "sort_key": "2026-12-28T16:25:20-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>Server API 与前端消费的集成契约测试 — 发布说明</h1>
+<p class="updated"><span class="entry-case-id">CASE-2026-034</span> · 更新: 2026-12-28T16:25:20-05:00</p>
+<ul><li>后端改了字段名或结构、前端没跟着改时，测试会失败，并说出是哪个字段。</li><li>覆盖 Case、归档和 Goal 页面读取的三个接口：<code>/api/cases</code>、<code>/api/goals</code>、<code>/api/cases/&lt;id&gt;/timeline</code>。</li><li>两边共用一份返回样例 <code>tests/fixtures/api_contract.json</code>。</li><li>修正 16 条过期的旧前端测试，前端测试恢复全绿。</li></ul>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
