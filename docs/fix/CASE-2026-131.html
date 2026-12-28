@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>mk-case-manager-key — 发布说明 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "CASE-2026-131", "title": "mk-case-manager-key — 发布说明", "updated": "2026-12-28T18:36:26-05:00", "change_type": "fix", "sort_key": "2026-12-28T18:36:26-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>mk-case-manager-key — 发布说明</h1>
+<p class="updated"><span class="entry-case-id">CASE-2026-131</span> · 更新: 2026-12-28T18:36:26-05:00</p>
+<ul><li>已有带签名的 Case 而密钥不在时，新建、升格、推进、发布、作废、归档、初始化、接管和 Git handoff 都会被拒绝，并提示先放回原密钥。不生成新密钥，也不改动文件。</li><li>一键归档在密钥缺失时会报错。以前显示成功，但归档 0 个。</li><li>密钥缺失时，界面不再显示必定被拒绝的“确认并初始化生命周期”和“确认历史接管”按钮，改为显示恢复提示。</li><li>初始化或接管被拒绝时，界面会显示原因。以前没有任何提示。</li><li>从没初始化过的 Case 现在报“未初始化”，不再误报“密钥不存在”。</li><li>全新安装仍会自动生成第一把密钥。</li></ul>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
