@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>feat(journey_west_map): 0.3.0 八十一难按起因分十类 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "PR-337", "title": "feat(journey_west_map): 0.3.0 八十一难按起因分十类", "updated": "2026-12-28T15:17:43-05:00", "change_type": "fix", "sort_key": "2026-12-28T15:17:43-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>feat(journey_west_map): 0.3.0 八十一难按起因分十类</h1>
+<p class="updated"><span class="entry-case-id">PR-337</span> · 更新: 2026-12-28T15:17:43-05:00</p>
+<p>西游记 3D 地图现在可以按起因看八十一难。</p>
+<ul><li>「八十一难」列表上方多一个下拉框，分十类，例如「被妖怪捉拿」30 难、「替人除害解困」13 难。</li><li>选一类，列表只列这一类，地图上在发生的地方点出圆点；同一处的几难合成一个点。</li><li>打开一难，介绍顶上写着它的类别。</li><li>分类是本项目自己的归类，不是原著的说法，README 里有完整的表。</li></ul>
+<p>另外修好两处：正文还没读出来就点翻页会出错；README 里生僻字的数目不准。</p>
+<p>数据变化：<code>ordeals.json</code> 每一难多一个必填的 <code>cause</code>，缺了或写错，构建以 2 退出。</p>
+<p>验证：125 项测试通过；页面自检没有失败；Safari 内核里平均约 60 帧。</p>
+<p>回滚：还原这次合并，回到 0.2.0。</p>
+<p>🤖 Generated with <a href="https://claude.com/claude-code">Claude Code</a></p>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
