@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>fix(dev-log-sync): 没建案例的 PR 按标题归类 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "PR-338", "title": "fix(dev-log-sync): 没建案例的 PR 按标题归类", "updated": "2026-12-28T15:24:15-05:00", "change_type": "fix", "sort_key": "2026-12-28T15:24:15-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>fix(dev-log-sync): 没建案例的 PR 按标题归类</h1>
+<p class="updated"><span class="entry-case-id">PR-338</span> · 更新: 2026-12-28T15:24:15-05:00</p>
+<p>没建案例的 PR 合并后会自动发布到 dev-log。以前按最新一次提交归类，所以一个新功能如果最后一次提交是修复，就会进 Fix 日志。</p>
+<ul><li>现在先按 PR 标题归类，标题不能归类时才看提交。</li><li>哪些 PR 会公开没有变。</li></ul>
+<p>验证：71 项测试通过；对比 42 个已合并的 PR，只有归错的 #337 会变。</p>
+<p>回滚：还原这次合并。</p>
+<p>🤖 Generated with <a href="https://claude.com/claude-code">Claude Code</a></p>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
