@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>fix(sticky_wall): 颜色始终跟随系统深浅色 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "PR-350", "title": "fix(sticky_wall): 颜色始终跟随系统深浅色", "updated": "2026-12-28T22:35:59-05:00", "change_type": "fix", "sort_key": "2026-12-28T22:35:59-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>fix(sticky_wall): 颜色始终跟随系统深浅色</h1>
+<p class="updated"><span class="entry-case-id">PR-350</span> · 更新: 2026-12-28T22:35:59-05:00</p>
+<h2>问题</h2>
+<p>便签墙右上角的「换成深色 / 换成浅色」按过一次，选择就存进浏览器，页面从此固定在那个颜色，不再跟随系统，也没有办法改回自动。</p>
+<h2>改动</h2>
+<ul><li>去掉这个按钮和保存的选择，深浅色只跟随系统设置，和其他应用的做法一致。</li><li>点书打不开时出现的提示页也一样。</li><li>两套配色的色值都没变。接口、数据库和打卡数据也没变。</li></ul>
+<p>浏览器里以前存的选择不再起作用，不用手动清理。</p>
+<h2>验证</h2>
+<ul><li>全部 178 项测试通过，其中新增 2 项：页面只跟随系统；每个颜色都有对应的深色值。</li><li>在浏览器里先存入旧的「浅色」，再切换系统深浅色：便签墙和提示页都不用刷新就变色，便签墙刷新后仍然正确。</li><li>900 和 375 像素宽度下没有错位，也没有报错。</li><li>独立只读评审通过。</li></ul>
+<h2>取舍</h2>
+<p>不能再单独给这个页面换颜色。如果浏览器自己的外观设成了固定浅色，页面也会一直是浅色。</p>
+<h2>合并后</h2>
+<p>更新主目录后运行 <code>mk serve restart sticky_wall</code>。版本号没有变，仍是 1.2.0。</p>
+<p>🤖 Generated with <a href="https://claude.com/claude-code">Claude Code</a></p>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
