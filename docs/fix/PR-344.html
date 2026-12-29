@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>fix(vocab_drill): 「代码更新于几天前」改为按日历日计算 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "PR-344", "title": "fix(vocab_drill): 「代码更新于几天前」改为按日历日计算", "updated": "2026-12-28T20:43:10-05:00", "change_type": "fix", "sort_key": "2026-12-28T20:43:10-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>fix(vocab_drill): 「代码更新于几天前」改为按日历日计算</h1>
+<p class="updated"><span class="entry-case-id">PR-344</span> · 更新: 2026-12-28T20:43:10-05:00</p>
+<h2>问题</h2>
+<p>标题栏的「代码更新于……（几天前）」按满 24 小时算一天。前一晚改的代码，第二天白天仍显示「今天」；再过一天，又会少算一天。日期本身没有错。</p>
+<h2>改动</h2>
+<ul><li>新增 <code>daysAgo()</code>，比较两个日期的零点，按日历日算；夏令时切换的那几天也算得对。</li><li>文件时间比当前时钟晚时，显示「今天」，不会出现负数。</li></ul>
+<p><code>/health</code> 接口、日期格式和重启提示都没变。版本号不变，随下一个版本发布。</p>
+<h2>测试</h2>
+<ul><li>新增 2 项页面测试：昨天 23:59 改的显示「1 天前」，今天 0:00 改的显示「今天」；另外覆盖同一天、跨天和夏令时切换。改代码前这 2 项都按预期失败。</li><li><code>vocab_drill</code> 全套 290 项测试通过。</li></ul>
+<p>🤖 Generated with <a href="https://claude.com/claude-code">Claude Code</a></p>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
