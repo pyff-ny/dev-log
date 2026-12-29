@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>fix(sticky_wall): 时间线上今天和前几天的打卡能分清了 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "PR-349", "title": "fix(sticky_wall): 时间线上今天和前几天的打卡能分清了", "updated": "2026-12-28T22:25:20-05:00", "change_type": "fix", "sort_key": "2026-12-28T22:25:20-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>fix(sticky_wall): 时间线上今天和前几天的打卡能分清了</h1>
+<p class="updated"><span class="entry-case-id">PR-349</span> · 更新: 2026-12-28T22:25:20-05:00</p>
+<h2>问题</h2>
+<p>便签墙的时间线上，前两天的打卡和今天的挤在一起，还落在「今天」两个字正下方，看上去像今天打的。</p>
+<p>原因是「12 周」固定画 84 天，每天只有约 5 像素，而圆点宽 11 像素、「今天」两个字宽 26 像素。刚开始用的人，所有圆点都挤在最右边。</p>
+<h2>改动</h2>
+<ul><li>横轴从范围内最早的打卡或归档日画起，至少 14 天，最多仍是 84 天。各主题页共用同一个起点，切换时圆点不会移位。</li><li>今天在最右边单独占一格，「12 周」和「全部」都一样。</li><li>圆点随天数自动变窄（3–11 像素），连续几天不再叠在一起。</li><li>不满一年时日期写到日，跨年时也能分清；横轴太窄时少显示一两个日期，免得标签重叠。</li></ul>
+<p>接口、数据库、累计时长和天数、按钮都没有变。</p>
+<h2>验证</h2>
+<ul><li>全部 176 项测试通过，其中新增 8 项。新测试直接运行页面自己的绘制代码，覆盖短记录、满 12 周、跨年、第一天和归档小旗。</li><li>在浏览器里试了 850 种宽度和天数的组合，日期标签没有重叠，昨天的圆点也没有落在「今天」下面。</li><li>独立只读评审通过。</li></ul>
+<h2>已知限制</h2>
+<p>窗口很窄又连续打满 12 周时，相邻两天的圆点会贴在一起。「全部」跨度很长时也一样。</p>
+<h2>合并后</h2>
+<p>更新主目录后运行 <code>mk serve restart sticky_wall</code>，页面顶部的「服务还在跑旧版本」提示就会消失。版本号没有变，仍是 1.2.0。</p>
+<p>🤖 Generated with <a href="https://claude.com/claude-code">Claude Code</a></p>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
