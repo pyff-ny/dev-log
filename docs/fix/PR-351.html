@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>fix(case-manager): 新建 Case 的编号等列表到了再填，不再从 001 开始 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "PR-351", "title": "fix(case-manager): 新建 Case 的编号等列表到了再填，不再从 001 开始", "updated": "2026-12-29T18:53:18-05:00", "change_type": "fix", "sort_key": "2026-12-29T18:53:18-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>fix(case-manager): 新建 Case 的编号等列表到了再填，不再从 001 开始</h1>
+<p class="updated"><span class="entry-case-id">PR-351</span> · 更新: 2026-12-29T18:53:18-05:00</p>
+<h2>问题</h2>
+<p>打开 Case Manager 后马上点“新建 Case”，编号会从 001 开始，而不是接着最大的号。</p>
+<p>编号由网页按已加载的 Case 列表计算，而列表要将近 4 秒才到。这之前网页以为一个 Case 都没有，就填了 001，列表到了也不更正。</p>
+<h2>改动</h2>
+<ul><li>列表没到时，编号栏留空并提示“正在读取编号…”，到了自动填上。</li><li>自己填过的编号不会被覆盖。</li><li>列表读取失败时留空，提示手动填写；之后读到了会补上。</li><li>刚建完一个 Case 马上再建，也会等新列表，不再给出同一个号。</li></ul>
+<p>编号的算法、接口和数据都没有变，服务端仍会拒绝重复的编号。</p>
+<h2>验证</h2>
+<ul><li>前端 236 项测试通过，其中新增 6 项；逐一改坏代码，对应的测试都会失败。</li><li>修复前在真实页面上复现过：前 3.6 秒都是 001，列表到了才是正确的号。</li><li>独立只读评审 2 轮，结论是可以合并。</li></ul>
+<h2>没有改的</h2>
+<ul><li>列表加载慢本身没有改，另行处理。</li><li>打开页面时列表读取失败的话，收件箱的“升格为 Case”仍可能预填 001。服务端会拒绝，不会建错。</li></ul>
+<h2>合并后</h2>
+<p>更新主目录后刷新页面即可，不用重启服务。版本号没有变。</p>
+<p>🤖 Generated with <a href="https://claude.com/claude-code">Claude Code</a></p>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
