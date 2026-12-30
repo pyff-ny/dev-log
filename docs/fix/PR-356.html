@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>fix(vocab_drill): 计时阅读时切到别的 app 也自动暂停 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "PR-356", "title": "fix(vocab_drill): 计时阅读时切到别的 app 也自动暂停", "updated": "2026-12-29T21:15:13-05:00", "change_type": "fix", "sort_key": "2026-12-29T21:15:13-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>fix(vocab_drill): 计时阅读时切到别的 app 也自动暂停</h1>
+<p class="updated"><span class="entry-case-id">PR-356</span> · 更新: 2026-12-29T21:15:13-05:00</p>
+<p>计时阅读时，切到别的 app 再回来，现在也会自动暂停。</p>
+<ul><li><strong>原因</strong>：原来只在页面隐藏时暂停。切到别的 app 时，浏览器窗口可能还露在屏幕上，页面不算隐藏。</li><li><strong>修法</strong>：窗口失去焦点就暂停，正文收起来，回来点“继续”接着计时。只在正在计时时生效。</li><li><strong>也会暂停的情况</strong>：点地址栏，或用浏览器的查找。</li><li><strong>不变</strong>：接口、数据库、换档、手动暂停和切标签暂停。版本仍是 1.5.0。</li></ul>
+<h2>验证</h2>
+<ul><li>新加 3 条测试，其中 2 条在修改前按预期失败；全部 499 条通过。</li><li>独立只读评审通过。</li><li>真正切换 app 还没有试过，自动测试只能模拟；合并后实际试一次。</li></ul>
+<h2>合并后</h2>
+<p>更新主目录，刷新页面。回滚就 revert 这个合并。</p>
+<p>🤖 Generated with <a href="https://claude.com/claude-code">Claude Code</a></p>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
