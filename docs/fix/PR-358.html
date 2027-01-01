@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>西游记 3D 地图 0.4.1：跟着走时显示各站人物的名字 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "PR-358", "title": "西游记 3D 地图 0.4.1：跟着走时显示各站人物的名字", "updated": "2027-01-01T08:49:42-05:00", "change_type": "fix", "sort_key": "2027-01-01T08:49:42-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>西游记 3D 地图 0.4.1：跟着走时显示各站人物的名字</h1>
+<p class="updated"><span class="entry-case-id">PR-358</span> · 更新: 2027-01-01T08:49:42-05:00</p>
+<p>跟着走到每一站时，站出来的 76 位人物都显示名字。</p>
+<h2>内容</h2>
+<ul><li>人物站出来，名牌就出现在头顶；收下去或退出后，名牌也消失。</li><li>头顶被面板占住就移到脚下，再放不下就贴在衣摆上，不挡脸。如来的名牌在莲座边上，不挡佛光。</li><li>名牌之间不重叠，不盖住面板，尽量不压住师徒的头；地名给名牌让位。</li><li>名牌只在被挡住时才换地方，不来回跳。转动画面时跟着人走，人在画面外或被山挡住时收起。</li><li>开着「减弱动态效果」时没有淡入；名牌不能点，也不挡拖动。</li><li>名字只取自已有的人物名单。没有新依赖，命令、输出、退出码和数据都没变。</li></ul>
+<h2>验证</h2>
+<ul><li><code>node --test tests/*.test.mjs</code>：281 项全过。新增的测试按 40 站、三种窗口大小检查名牌齐不齐、有没有重叠和遮挡，并逐帧检查不乱跳。</li><li>重复构建逐字节相同；用错参数仍以 2 退出。</li><li>页面自检没有失败，现在也核对每站的名牌。</li><li>五庄观、灵山、狮驼岭走着时都是 60 帧，和 0.4.0 一样。</li></ul>
+<h2>已知限制</h2>
+<ul><li>窗口 1024 像素宽时，个别人物走动中会被介绍整个挡住，那一刻名字也不显示。</li><li>师徒四人没有名牌。</li></ul>
+<h2>回滚</h2>
+<p>撤回这次合并，就回到 0.4.0。</p>
+<p>🤖 Generated with <a href="https://claude.com/claude-code">Claude Code</a></p>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
