@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>feat(middle-earth-map): 场景音乐，中土 3D 地图 0.7.0 · dev-log</title>
+<link rel="stylesheet" href="../assets/site.css?v=b59d0316">
+</head>
+<body>
+<script id="case-meta" type="application/json">{"case_id": "PR-359", "title": "feat(middle-earth-map): 场景音乐，中土 3D 地图 0.7.0", "updated": "2027-01-01T09:24:10-05:00", "change_type": "feature", "sort_key": "2027-01-01T09:24:10-05:00"}</script>
+<nav class="topnav"><a href="../index.html">&larr; 返回时间线</a></nav>
+<article class="case-page">
+<h1>feat(middle-earth-map): 场景音乐，中土 3D 地图 0.7.0</h1>
+<p class="updated"><span class="entry-case-id">PR-359</span> · 更新: 2027-01-01T09:24:10-05:00</p>
+<p>中土 3D 地图 0.7.0：自己生成的成品可以带音乐，在跟着走、两场大战和点燃烽火时播放。全景浏览时安静。</p>
+<p><strong>仓库里没有音乐。</strong> 音乐有版权，音乐文件和带音乐的成品只留在本机。<code>.gitignore</code> 排除了它们，构建时也不准把音乐写进 <code>dist/middle-earth.html</code>。</p>
+<h2>改动</h2>
+<ul><li><code>src/music.js</code>：暂停就停住，继续时接着放；走完、退出或换场景时慢慢收声；切到别的页面时停下。烽火的音乐跟着画面走。</li><li>左上角有「关音乐」按钮，三种场景共用。没有音乐的成品不出现这个按钮。</li><li><code>build.mjs</code>：新增可选参数 <code>--music-walk</code>、<code>--music-battle</code>、<code>--music-beacon</code>，收 m4a 和 mp3。退出码沿用原来的。</li><li>README 写明裁剪和生成的办法。</li></ul>
+<h2>验证</h2>
+<ul><li>测试 257 项全过，其中新增 21 项。</li><li>两份成品都能逐字节重复构建，浏览器自检没有失败项，也没有外部请求。</li><li>放着音乐时，三种场景都是 60 帧，清晰度 2（1440×900，2 倍屏，内置浏览器）。</li></ul>
+<h2>已知问题</h2>
+<ul><li>用键盘点了「关音乐」后按 Esc 退出，焦点会丢。</li><li>切到别的页面时停下，只有播放逻辑的测试，没有在浏览器里实际切换过。</li><li>没有在 Safari 里量过帧率。</li></ul>
+<p>没有建 Case。</p>
+<p>🤖 Generated with <a href="https://claude.com/claude-code">Claude Code</a></p>
+</article>
+<script src="../assets/site.js?v=1b820c76"></script>
+</body>
+</html>
